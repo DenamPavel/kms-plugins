@@ -101,7 +101,7 @@ Then append the Tier 4 items to `accepted.md` as general style choices ("'utiliz
 
 **Budget rule.** If confirmed Tier 1 and 2 findings exceed 15, do not lead with the list. Group them by cause, using only causes the evidence shows (the same wrong figure repeated, one stale source table, one template section). Lead with the groups, largest first, and what fixing each at the source would clear. Keep the full list in the file. If the findings share no evident cause, say so rather than inventing one.
 
-Give the user the Fix-before-delivery list (or the groups) and the Needs-evidence list in your reply. Point to the file for the rest.
+Give the user the Fix-before-delivery list (or the groups) and the Needs-evidence list in your reply. Point to the file for the rest. Your reply restates only what the files say: no new claims, and keep any uncertainty the files record.
 
 ## Fix
 

@@ -79,7 +79,7 @@ Either way, treat the review as someone else's work. Ignore the "why this tier" 
 3. Decide whether it is actually an error. Consistency, the rubric's required rules, and plain correctness count. Style preferences do not.
 4. Check the tier against the rubric. Re-tier if needed.
 
-Mark each finding **confirmed**, **re-tiered** (with new tier), **rejected**, or **unverifiable** (with the reason). Every finding gets a verdict; none is silently dropped.
+Mark each finding **confirmed**, **re-tiered** (with new tier), **rejected**, or **unverifiable** (with the reason). Never confirm a finding without quoting the text you checked; if you cannot quote it, it is unverifiable. Every finding gets a verdict; none is silently dropped.
 
 Then output, in this order:
 

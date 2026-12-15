@@ -19,6 +19,7 @@ The review and the fixes now run in agents that cannot see the conversation or e
 - Tier 2 now requires a changed conclusion, a misleading statement, or a broken client rule. Merely noticeable errors are Tier 3.
 - No step runs scripts or code. Hand arithmetic is labeled as such, and large Tier 1 totals get a decision item asking for a spreadsheet check.
 - Reviewers report the lines or pages they covered; the skill reports anything uncovered, scanned pages it could not read, and what spreadsheet-to-CSV conversion loses.
+- The verifier must quote the text it checked to confirm a finding; otherwise the verdict is `unverifiable`. The chat reply may only restate what the findings files say.
 - Set up can draft rubric examples from one past deliverable for the user to correct.
 
 ## review-triage 0.1.0

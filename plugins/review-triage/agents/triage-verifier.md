@@ -20,11 +20,13 @@ If you cannot read the document, return every finding with verdict `unverifiable
 Return one line per finding, and nothing else:
 
 ```
-R<n> | confirmed | tier <t> | <one sentence of evidence>
+R<n> | confirmed | tier <t> | "<the text you checked, quoted>" <one sentence of evidence>
 R<n> | re-tiered | tier <new> | <why>
 R<n> | rejected | - | <why it is not an error>
 R<n> | unverifiable | - | <what stopped you>
 ```
+
+Never confirm a finding without quoting the text you checked. If you cannot quote it, the verdict is `unverifiable`.
 
 Every finding ID you received must appear exactly once.
 
