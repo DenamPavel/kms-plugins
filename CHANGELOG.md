@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+`review-triage` 0.2.0: reviewer and fixer agents, section-split review with a consistency pass, and knock-on edits checked by the verifier. See `plugins/review-triage/CHANGELOG.md`.
+
 ## 1.5.0
 
 Adds `review-triage` 0.1.0: severity-tiered QA review with a set-up interview that writes the team's rubric, an independent read-only verifier agent, a known-and-accepted register, and a standalone single-file `SKILL.md`. See `plugins/review-triage/CHANGELOG.md`.

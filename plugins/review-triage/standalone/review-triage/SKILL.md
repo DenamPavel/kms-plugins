@@ -11,11 +11,13 @@ The team using this is behind schedule. A long list of undifferentiated findings
 
 The user may not be technical. Speak plainly, ask one or two questions at a time, and never make them choose between options they have no way to judge.
 
+Do not run scripts or code; read and reason only. Arithmetic is done by hand, so label it that way, and for any Tier 1 figure that rests on adding up more than a handful of numbers, ask someone to confirm it in a spreadsheet or calculator.
+
 The user drives it with four requests: **set up**, **review**, **verify**, **fix**.
 
 ## Keeping state
 
-The method relies on three records that persist between reviews: the **rubric**, the **accepted list** (items judged not worth fixing, so they are not raised again), and the **patterns list** (recurring error types).
+The method relies on three records that persist between reviews: the **rubric**, the **accepted list** (style and wording choices the team has decided to keep, so they are not raised again; never factual findings), and the **patterns list** (recurring error types).
 
 - If you can write files, keep them as `rubric.md`, `accepted.md`, and `patterns.md` in a `review-triage/` folder in the working folder, and tell the user where.
 - If you cannot write files, give each record to the user as a block of text at the end of the step that changes it, and tell them to save it and attach it next time (in a chat app, adding it to the project's files works).
@@ -24,7 +26,7 @@ If there is no rubric when the user asks for a review, run set up first and say 
 
 ## Reading the document
 
-Read the file the user provides. If it is a format you cannot read, ask for PDF (or CSV for a spreadsheet). Do not guess at content you could not read.
+Read the file the user provides. If it is a format you cannot read, ask for PDF, or one CSV per sheet for a spreadsheet (formulas do not survive that, so a wrong formula will only show up as a wrong number). Check what you can actually read, including scanned pages with no readable text, and tell the user what was excluded. Do not guess at content you could not read.
 
 ## Set up
 
@@ -35,10 +37,12 @@ Interview the user, one or two questions at a time:
 3. Which mistakes cost money, standing, or accreditation, and which are embarrassing but harmless?
 4. Which house-style or template rules are required, as opposed to preferred?
 
+If the user can share one representative past deliverable, draft the examples from it and ask them to correct the draft.
+
 Then write the rubric with these four tiers, each with two or three concrete examples drawn from the answers:
 
 - **Tier 1, blocker.** Causes rejection, a compliance or accreditation problem, a wrong number or fact someone will act on, or a missing required element.
-- **Tier 2, major.** A real error a client reviewer would likely catch, or one that changes a conclusion or misleads the reader.
+- **Tier 2, major.** A real error that changes a conclusion, misleads the reader, or breaks a rule the client requires. An error that is merely noticeable is Tier 3.
 - **Tier 3, minor.** A real error that does not change meaning or outcome.
 - **Tier 4, nit.** Style, wording preference, or correct-as-written but improvable.
 
@@ -64,8 +68,6 @@ Rules:
 
 Start the output with one line of counts per tier.
 
-**Budget rule.** If Tier 1 and Tier 2 together exceed 15, stop here. Tell the user the document most likely has a structural problem (wrong template, wrong source data, a skipped step) and that line-by-line fixing will not be the fastest route. Name the most likely structural cause and what points to it. Ask whether to verify anyway.
-
 ## Verify
 
 Verification is only worth something if it is independent of the review. The best option is a fresh conversation: tell the user to start a new chat, attach the document, the rubric, and the review, and ask for **verify**. If they would rather continue here, do it, but say plainly that a check in the same conversation is weaker.
@@ -77,19 +79,28 @@ Either way, treat the review as someone else's work. Ignore the "why this tier" 
 3. Decide whether it is actually an error. Consistency, the rubric's required rules, and plain correctness count. Style preferences do not.
 4. Check the tier against the rubric. Re-tier if needed.
 
-Mark each finding **confirmed**, **re-tiered** (with new tier), **rejected**, or **unverifiable** (with the reason). Every finding gets a verdict; none is silently dropped. Unverifiable Tier 1 and 2 findings stay on the must-fix list, marked "not verified".
+Mark each finding **confirmed**, **re-tiered** (with new tier), **rejected**, or **unverifiable** (with the reason). Every finding gets a verdict; none is silently dropped.
 
 Then output, in this order:
 
 1. **Fix before delivery**: confirmed Tier 1 and 2, most severe first. Location, quote, problem, one line each.
-2. **Fix if time allows**: Tier 3.
-3. **Known and accepted**: Tier 4 and rejected findings, one line each.
-4. **Recurring patterns**: any error type that appears three or more times, with a one-sentence guess at the process cause (a template problem, a step people skip, a figure computed by hand). These are worth fixing once at the source.
+2. **Needs evidence**: unverifiable Tier 1 and 2 findings, and any question whose answer could reveal a Tier 1 or 2 error. Say exactly what someone has to check.
+3. **Fix if time allows**: Tier 3.
+4. **Not fixing**: Tier 4 findings, and rejected findings with the reason, one line each.
+5. **Recurring patterns**: any error type that appears three or more times, with a one-sentence guess at the process cause (a template problem, a step people skip, a figure computed by hand). These are worth fixing once at the source.
 
-Add the Known and accepted items to the accepted list and update the patterns list (see Keeping state). When a pattern has appeared in three or more documents, say so: that is the strongest signal of where a process fix would save the most time.
+**Budget rule.** If confirmed Tier 1 and 2 findings exceed 15, lead with groups by cause, using only causes the evidence shows (the same wrong figure repeated, one stale source table), largest first, and keep the full list below. If they share no evident cause, say so.
+
+Add the Tier 4 items to the accepted list as general style choices, never rejected factual findings, and update the patterns list (see Keeping state). When a pattern has appeared in three or more documents, say so: that is the strongest signal of where a process fix would save the most time.
 
 ## Fix
 
 Only when asked. Using the document and the verified Fix-before-delivery list, draft exact edits: original text, replacement text, and the finding ID it resolves. Touch nothing else. Do not rewrite for style. If a fix needs information you do not have (a correct figure, a citation), say what is needed instead of inventing it.
+
+A fix that changes a number, date, name, or count can leave other text stale. For each such edit, search the whole document for the old value and anything computed from it (totals, rates, averages, per-unit figures, summary sentences, "above/below target" claims) and draft those edits too, with the arithmetic. If a dependent claim changes meaning, such as a figure moving outside a contractual limit, say so before anything else.
+
+If the right fix depends on a fact the document does not contain (which of two conflicting figures is correct), do not choose. List it as a decision, and give the edit for each answer.
+
+Then check your own edits in a separate pass, as if someone else wrote them: confirm each original text exists, redo the arithmetic, look for any new error the edit introduces, and search again for dependent places you missed. Say that this check was not independent. Group the output as: decisions needed, changes in meaning, edits ready to apply, edits waiting on a decision.
 
 A person reads every edit before it goes in.

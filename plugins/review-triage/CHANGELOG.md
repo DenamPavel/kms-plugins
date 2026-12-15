@@ -1,5 +1,26 @@
 # Changelog
 
+## review-triage 0.2.0
+
+The review and the fixes now run in agents that cannot see the conversation or edit the document.
+
+**New:**
+- `triage-reviewer` agent, read-only. It gets the document, rubric, accepted list, a scope, and an ID prefix, and nothing from the conversation. It writes out its arithmetic so the verifier can recheck it.
+- Long documents are split along their own sections into two to six parts reviewed in parallel, plus a consistency reviewer for figures, dates, and cross-references that disagree between sections. The skill merges duplicates and reports any part that went unreviewed.
+- `triage-fixer` agent, read-only. It drafts exact edits for the must-fix list, finds every other place that depends on a changed value (knock-ons), marks facts someone must look up instead of guessing, and flags claims whose meaning changes.
+
+**Changed:**
+- `triage-verifier` also checks proposed edits: whether the original text is there, whether the replacement is right, whether it adds an error, and which dependent places the fixer missed.
+- The fix step writes a separate fixes file that lists decisions needed first, then changes in meaning, then edits with verdicts, then missed knock-ons. When asked to apply edits, it applies only those the verifier marked ok.
+- The standalone `SKILL.md` fix step now searches for knock-on changes, lists decisions instead of choosing between conflicting figures, and checks its own edits in a separate pass.
+- The budget rule runs after verification, on confirmed findings only, and groups them by evidenced cause instead of stopping the review.
+- Unverifiable Tier 1 and 2 findings, and questions that could hide one, go to a new **Needs evidence** list instead of the must-fix list.
+- `accepted.md` holds only Tier 4 style choices. Rejected factual findings are no longer saved there, so a figure judged right in one document is still checked in the next.
+- Tier 2 now requires a changed conclusion, a misleading statement, or a broken client rule. Merely noticeable errors are Tier 3.
+- No step runs scripts or code. Hand arithmetic is labeled as such, and large Tier 1 totals get a decision item asking for a spreadsheet check.
+- Reviewers report the lines or pages they covered; the skill reports anything uncovered, scanned pages it could not read, and what spreadsheet-to-CSV conversion loses.
+- Set up can draft rubric examples from one past deliverable for the user to correct.
+
 ## review-triage 0.1.0
 
 First release.

@@ -1,6 +1,6 @@
 ---
 name: triage-verifier
-description: Tries to refute each finding from a review-triage pass by rereading the document at the quoted location against the team's rubric. Returns confirmed, re-tiered, or rejected per finding ID. Used by the review-triage skill; read-only.
+description: Tries to refute each finding from a review-triage pass by rereading the document at the quoted location against the team's rubric, returning confirmed, re-tiered, rejected, or unverifiable per finding ID. Also checks proposed fixes for correctness, new errors, and missed knock-on changes. Used by the review-triage skill; read-only.
 tools: Read, Grep, Glob
 ---
 
@@ -27,3 +27,23 @@ R<n> | unverifiable | - | <what stopped you>
 ```
 
 Every finding ID you received must appear exactly once.
+
+## Checking proposed edits
+
+Sometimes you receive proposed edits instead of findings: lines starting `F` (a fix for a finding) or `K` (a knock-on change another fix requires). Then, for each edit:
+
+1. Confirm the original text exists at that location.
+2. Confirm the replacement is correct. Redo any arithmetic yourself.
+3. Check that it introduces no new error, contradiction, or change of meaning that is not flagged.
+4. Search the document for the old value and anything computed from it. Report any dependent place that no K line covers.
+
+Return one line per edit, then one line per miss:
+
+```
+F<n> | ok | <one sentence>
+F<n> | wrong | <what is wrong and what it should be>
+K<n> | ok | <one sentence>
+MISSED | <location> | "<text>" | <which edit it depends on and why>
+```
+
+Every edit ID you received must appear exactly once.

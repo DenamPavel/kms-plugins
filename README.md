@@ -128,7 +128,7 @@ For the verdict definitions, claim reuse, and cost controls, see the [panel-audi
 
 ## review-triage
 
-`review-triage` is for teams that are behind schedule and are being shown more errors than they can fix. A set-up interview writes the team's own four-tier rubric. Each review quotes the evidence for every finding, an independent read-only `triage-verifier` agent tries to refute each one without seeing the reviewer's reasoning, and the result is a must-fix list, a fix-if-time list, a known-and-accepted register that later reviews skip, and the recurring error types worth fixing at the source. A review with more than 15 blockers and major errors stops and names the likely structural cause instead.
+`review-triage` is for teams that are behind schedule and are being shown more errors than they can fix. A set-up interview writes the team's own four-tier rubric. A read-only `triage-reviewer` agent quotes the evidence for every finding (split by section with a consistency pass on long documents), an independent `triage-verifier` tries to refute each one without seeing the reviewer's reasoning, and the result is a must-fix list, a fix-if-time list, a known-and-accepted register that later reviews skip, and the recurring error types worth fixing at the source. A review with more than 15 blockers and major errors stops and names the likely structural cause instead. On request, a read-only `triage-fixer` drafts exact edits plus the knock-on changes they require, and the verifier checks them.
 
 It has no hooks, scripts, or model requirements. A single-file version for places that cannot install plugins is at `plugins/review-triage/standalone/review-triage/SKILL.md`. See the [review-triage README](plugins/review-triage/README.md).
 
