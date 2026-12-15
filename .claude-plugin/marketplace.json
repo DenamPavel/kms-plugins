@@ -1,8 +1,8 @@
 {
     "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
     "name": "kms-plugins",
-    "version": "1.4.0",
-    "description": "Claude Code plugins: a documentation pipeline, a prose-voice rulebook, two-stage fact-checking for multi-model councils, and MCP server design patterns",
+    "version": "1.5.0",
+    "description": "Claude Code plugins: a documentation pipeline, a prose-voice rulebook, two-stage fact-checking for multi-model councils, MCP server design patterns, and severity-tiered QA review",
     "owner": {
         "name": "KMS"
     },
@@ -30,6 +30,12 @@
             "description": "Two-stage fact-checking for multi-model councils on non-code work. run-panel dispatches seats in parallel, enforces a tooling gate (a seat that asserts facts must have research access), and returns seat reports on disk plus a claim ledger the seats produce themselves. The chair writes the deliverable, then verify-claims takes the ledger entries that survived into it and fans out tool-equipped verifiers in parallel, returning per-claim confirmed/wrong/imprecise/unverifiable/inherited with sources. An intermediate document is treated as a claim, not a source. Ships the working-with-panels skill, the run-panel and verify-claims workflows, the claim-verifier and panel-auditor agents, and an audit-summary hook backstop.",
             "version": "0.2.1",
             "source": "./plugins/panel-audit"
+        },
+        {
+            "name": "review-triage",
+            "description": "Severity-tiered QA review for teams under deadline. A set-up interview writes the team's own four-tier rubric; review finds and tiers errors with quoted evidence; an independent read-only verifier tries to refute each finding; the result is three lists (fix before delivery, fix if time allows, known and accepted) plus recurring patterns worth fixing at the source. Ships one skill, one verifier agent, and a standalone SKILL.md for environments that cannot install plugins. No hooks, scripts, external models, or credentials.",
+            "version": "0.1.0",
+            "source": "./plugins/review-triage"
         }
     ]
 }

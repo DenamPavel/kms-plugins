@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+Adds `review-triage` 0.1.0: severity-tiered QA review with a set-up interview that writes the team's rubric, an independent read-only verifier agent, a known-and-accepted register, and a standalone single-file `SKILL.md`. See `plugins/review-triage/CHANGELOG.md`.
+
 ## 1.4.0
 
 `kms-human-voice` 1.7.0: Rule 15 for rhetorical and analytical tells, contrastive variants in Rule 2 and the review prompt, and a source requirement on Rule 14. See `plugins/kms-human-voice/CHANGELOG.md`.

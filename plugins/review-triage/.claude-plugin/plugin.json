@@ -1,0 +1,16 @@
+{
+    "name": "review-triage",
+    "version": "0.1.0",
+    "description": "Severity-tiered QA review for teams under deadline. A set-up interview writes the team's own four-tier rubric; review finds and tiers errors with quoted evidence; an independent read-only verifier tries to refute each finding; the result is three lists (fix before delivery, fix if time allows, known and accepted) plus recurring patterns worth fixing at the source. Ships one skill, one verifier agent, and a standalone SKILL.md for environments that cannot install plugins. No hooks, scripts, external models, or credentials.",
+    "license": "MIT",
+    "author": {
+        "name": "KMS"
+    },
+    "keywords": [
+        "review",
+        "qa",
+        "triage",
+        "severity",
+        "verification"
+    ]
+}

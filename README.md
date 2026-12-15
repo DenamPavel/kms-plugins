@@ -1,6 +1,6 @@
 # kms-plugins
 
-`kms-plugins` is a Claude Code plugin marketplace with four plugins, for documentation, prose style, MCP server design, and fact-checking review panels.
+`kms-plugins` is a Claude Code plugin marketplace with five plugins, for documentation, prose style, MCP server design, fact-checking review panels, and severity-tiered QA review.
 
 | Plugin | What it gives you |
 |--------|-------------------|
@@ -8,6 +8,7 @@
 | `kms-human-voice` | A prose-voice rulebook that Claude loads before writing for a person, plus two advisory hooks. |
 | `kms-mcp-patterns` | A design guide for building MCP servers around a typed interface and a single `execute` tool. |
 | `panel-audit` | Fact-checking for multi-model review panels on non-code work: analysis, research, and design. |
+| `review-triage` | QA review that sorts errors by severity, has an independent reviewer try to refute each one, and returns a short must-fix list. |
 
 Each plugin works without the others installed.
 
@@ -28,6 +29,7 @@ Each plugin works without the others installed.
    claude plugin install kms-human-voice@kms-plugins
    claude plugin install kms-mcp-patterns@kms-plugins
    claude plugin install panel-audit@kms-plugins
+   claude plugin install review-triage@kms-plugins
    ```
 
 3. Start a new Claude Code session, or run `/reload-plugins` in a session that is already open. Plugins installed from the shell load at the next session start or on reload.
@@ -123,6 +125,12 @@ A verification checklist and a table of common objections to the approach, each 
 - **`audit-summary` hook** is a backstop for summary-like documents Claude writes outside a panel run. It fires when Claude writes or edits a Markdown or text file whose name contains a word such as summary, findings, report, analysis, or memo, or whose opening lines carry a findings, conclusions, or summary heading. The hook asks Claude to start the `panel-auditor` agent for one advisory pass and points to `verify-claims` as the thorough path. It does not block the write, and it fires on ordinary report and analysis files in any project, so expect it outside panel work too.
 
 For the verdict definitions, claim reuse, and cost controls, see the [panel-audit README](plugins/panel-audit/README.md).
+
+## review-triage
+
+`review-triage` is for teams that are behind schedule and are being shown more errors than they can fix. A set-up interview writes the team's own four-tier rubric. Each review quotes the evidence for every finding, an independent read-only `triage-verifier` agent tries to refute each one without seeing the reviewer's reasoning, and the result is a must-fix list, a fix-if-time list, a known-and-accepted register that later reviews skip, and the recurring error types worth fixing at the source. A review with more than 15 blockers and major errors stops and names the likely structural cause instead.
+
+It has no hooks, scripts, or model requirements. A single-file version for places that cannot install plugins is at `plugins/review-triage/standalone/review-triage/SKILL.md`. See the [review-triage README](plugins/review-triage/README.md).
 
 ## License
 
