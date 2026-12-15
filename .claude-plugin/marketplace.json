@@ -1,7 +1,7 @@
 {
     "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
     "name": "kms-plugins",
-    "version": "1.6.1",
+    "version": "1.6.2",
     "description": "Claude Code plugins: a documentation pipeline, a prose-voice rulebook, two-stage fact-checking for multi-model councils, MCP server design patterns, and severity-tiered QA review",
     "owner": {
         "name": "KMS"
@@ -34,7 +34,7 @@
         {
             "name": "review-triage",
             "description": "Severity-tiered QA review for teams under deadline. A set-up interview writes the team's own four-tier rubric. Read-only reviewer agents, split by section with a cross-section consistency pass on long documents, find and tier errors with quoted evidence; an independent verifier tries to refute each finding; the result is a must-fix list, a needs-evidence list, a fix-if-time list, and recurring patterns, with large result sets grouped by shared cause. On request, a read-only fixer drafts exact edits and every knock-on change they require, which the verifier then checks; edits that depend on an open decision are held back. Ships a standalone SKILL.md for environments that cannot install plugins. No hooks, scripts, external models, or credentials.",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "source": "./plugins/review-triage"
         }
     ]

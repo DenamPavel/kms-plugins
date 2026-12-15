@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+`review-triage` 0.2.2: a set-up question on accepted risk, and README sections on roles and data. See `plugins/review-triage/CHANGELOG.md`.
+
 ## 1.6.1
 
 `review-triage` 0.2.1: triage an existing findings list, re-tier evidence and routing, and a fixed patterns table. See `plugins/review-triage/CHANGELOG.md`.

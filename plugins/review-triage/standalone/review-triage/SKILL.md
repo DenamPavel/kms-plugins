@@ -36,6 +36,7 @@ Interview the user, one or two questions at a time:
 2. What does the client, auditor, or accrediting body check before accepting it? What has been rejected or sent back before, and why?
 3. Which mistakes cost money, standing, or accreditation, and which are embarrassing but harmless?
 4. Which house-style or template rules are required, as opposed to preferred?
+5. Where does the team deliberately accept risk to keep costs down? What do you choose not to polish because reviewers have accepted it before? This sets the line between Tier 2 and Tier 3; without it the rubric leans cautious and the must-fix list grows.
 
 If the user can share one representative past deliverable, draft the examples from it and ask them to correct the draft.
 

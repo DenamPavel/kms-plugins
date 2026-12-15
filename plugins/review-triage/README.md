@@ -12,6 +12,10 @@ Each review produces five sections:
 
 If confirmed blockers and major errors exceed 15, the summary groups them by shared cause before listing individual items.
 
+## Your data
+
+The document you review is sent to Claude like anything else you put in a chat. Check your organization's policy before reviewing client or confidential material.
+
 ## Install
 
 ### Claude Code plugin (recommended)
@@ -37,6 +41,12 @@ For chat apps with uploaded skills, locked-down machines, or other agent harness
 In the plugin, review, verification, and fix drafting run in separate read-only agents. The reviewer does not see your conversation, the verifier does not see the reviewer's reasoning, and none of the agents can edit your document. Long documents are split by section and reviewed in parallel, with an extra pass for cross-section contradictions. The standalone version runs the same checks in separate passes (start a new chat for **Verify**).
 
 Neither version calls external services, runs scripts, or needs credentials. Arithmetic is done by hand, and large Tier 1 totals are flagged for a spreadsheet check.
+
+## Who does what
+
+- **Whoever sets quality standards** (a director, lead, or QA owner) runs set up once and owns the rubric. It records where the team draws the line between what must be fixed and what is acceptable risk for the cost.
+- **Whoever does QA** runs reviews against that rubric without remaking the judgment calls.
+- **Whoever owns schedule and budget** reads **Needs a decision** and **Changes in meaning** at the top of the fixes file: facts to look up, and corrections that change a commitment, such as a figure that now breaks a contractual cap.
 
 ## Usage
 

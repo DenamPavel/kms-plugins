@@ -1,5 +1,11 @@
 # Changelog
 
+## review-triage 0.2.2
+
+**Changed:**
+- Set up asks where the team deliberately accepts risk to control cost, which sets the Tier 2/3 line so the rubric does not lean cautious.
+- The README says who does what (standards owner, QA, schedule and budget owner) and that reviewed documents are sent to Claude, so organizational data policy applies.
+
 ## review-triage 0.2.1
 
 **New:**
