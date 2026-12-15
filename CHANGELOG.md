@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+`review-triage` 0.2.1: triage an existing findings list, re-tier evidence and routing, and a fixed patterns table. See `plugins/review-triage/CHANGELOG.md`.
+
 ## 1.6.0
 
 `review-triage` 0.2.0: reviewer and fixer agents, section-split review with a consistency pass, and knock-on edits checked by the verifier. See `plugins/review-triage/CHANGELOG.md`.

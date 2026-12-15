@@ -46,7 +46,7 @@ Download [`standalone/review-triage/SKILL.md`](https://raw.githubusercontent.com
 Ask in plain words. The four steps are:
 
 1. **Set up** (once): "Use review-triage to set up." Claude asks about your work, what has been rejected before, and which mistakes are costly, then writes a rubric with examples from your own work. Check it and correct anything in the wrong tier.
-2. **Review**: "Review this with review-triage" and attach or name the file.
+2. **Review**: "Review this with review-triage" and attach or name the file. If you already have a list of findings from another review, give it that too, and it will triage your list instead of starting over.
 3. **Verify**: in the plugin this runs straight after review. In the standalone version, start a new chat, attach the document, rubric, and review, and ask to verify.
 4. **Fix** (optional): "Draft fixes for the must-fix list." You get exact before-and-after edits, plus the other places each change affects, such as a rate that depends on a corrected total. Anything that needs a fact looked up is listed first, and any change that alters a conclusion (a figure moving outside a contractual limit) is called out. The verifier checks every edit. Read each one before it goes in.
 

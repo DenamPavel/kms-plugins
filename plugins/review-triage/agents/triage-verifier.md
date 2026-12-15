@@ -21,12 +21,12 @@ Return one line per finding, and nothing else:
 
 ```
 R<n> | confirmed | tier <t> | "<the text you checked, quoted>" <one sentence of evidence>
-R<n> | re-tiered | tier <new> | <why>
+R<n> | re-tiered | tier <new> | "<the text you checked, quoted>" <why>
 R<n> | rejected | - | <why it is not an error>
 R<n> | unverifiable | - | <what stopped you>
 ```
 
-Never confirm a finding without quoting the text you checked. If you cannot quote it, the verdict is `unverifiable`.
+Never confirm or re-tier a finding without quoting the text you checked. If you cannot quote it, the verdict is `unverifiable`.
 
 Every finding ID you received must appear exactly once.
 

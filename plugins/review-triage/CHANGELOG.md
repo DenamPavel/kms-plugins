@@ -1,5 +1,15 @@
 # Changelog
 
+## review-triage 0.2.1
+
+**New:**
+- An entry point for triaging an existing findings list: each item is tied to quoted text and tiered, unquotable items become questions, then verify runs as usual.
+
+**Changed:**
+- Re-tiered findings are routed by their new tier, and a re-tier needs the same quoted evidence as a confirmation.
+- `patterns.md` has a fixed table, and existing labels are reused so counts add up across documents.
+- Skill descriptions name the needs-evidence list instead of the old known-and-accepted register.
+
 ## review-triage 0.2.0
 
 The review and the fixes now run in agents that cannot see the conversation or edit the document.

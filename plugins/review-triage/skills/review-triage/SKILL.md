@@ -1,6 +1,6 @@
 ---
 name: review-triage
-description: Use when a team needs to QA a document, report, dataset, or other deliverable before it goes out and cannot afford to fix every flaw - sets up a team-specific four-tier severity rubric, reviews with quoted evidence, sends findings to an independent verifier that tries to refute them, and returns a short must-fix list, a fix-if-time list, a known-and-accepted register, and recurring patterns. Also use when a review has produced hundreds of findings and the team needs to know which ones matter. Not for code review of a diff.
+description: Use when a team needs to QA a document, report, dataset, or other deliverable before it goes out and cannot afford to fix every flaw - sets up a team-specific four-tier severity rubric, reviews with quoted evidence, sends findings to an independent verifier that tries to refute them, and returns a short must-fix list, a needs-evidence list, a fix-if-time list, and recurring patterns. Also use when an earlier review has produced hundreds of findings and the team needs to know which ones matter. Not for code review of a diff.
 ---
 
 # Review triage
@@ -75,6 +75,10 @@ Each reviewer reports the lines or pages it covered. If any part of the document
 
 Write the findings file. Start it with one line of counts per tier.
 
+## Triaging an existing list
+
+If the user already has findings from an earlier review (a pasted list, a report, comments), do not review from scratch. For each item, find and quote the text it refers to in the document, and assign a tier from the rubric. Items you cannot tie to quotable text go under **Questions to check**. Group duplicates. Then continue with Verify as usual.
+
 ## Verify
 
 Dispatch the `review-triage:triage-verifier` agent. Give it only:
@@ -91,13 +95,20 @@ When verdicts come back, check that every finding ID has one. **A finding with n
 
 Append to the findings file, in this order:
 
-1. **Fix before delivery**: confirmed Tier 1 and 2, most severe first. Location, quote, problem, one line each.
+Route re-tiered findings by their new tier everywhere below.
+
+1. **Fix before delivery**: confirmed or re-tiered Tier 1 and 2, most severe first. Location, quote, problem, one line each.
 2. **Needs evidence**: unverified Tier 1 and 2 findings, and any question whose answer could reveal a Tier 1 or 2 error. Say exactly what someone has to check.
 3. **Fix if time allows**: Tier 3.
 4. **Not fixing**: Tier 4 findings, and rejected findings with the verifier's reason, one line each.
 5. **Recurring patterns**: any error type that appears three or more times, with a one-sentence guess at the process cause (a template problem, a step people skip, a figure computed by hand). These are worth fixing once at the source.
 
 Then append the Tier 4 items to `accepted.md` as general style choices ("'utilize' is acceptable"), not as document-specific facts. Never add a rejected factual finding to `accepted.md`: a figure that was right in one document can be wrong in the next. Update the counts in `patterns.md`. When a pattern has appeared in three or more documents, say so to the user: that is the strongest signal of where a process fix would save the most time.
+
+`patterns.md` is one table. Before adding a row, reuse an existing label if the error type matches, so counts accumulate across documents:
+
+| Error type | Documents | Total findings | Likely cause |
+|---|---|---|---|
 
 **Budget rule.** If confirmed Tier 1 and 2 findings exceed 15, do not lead with the list. Group them by cause, using only causes the evidence shows (the same wrong figure repeated, one stale source table, one template section). Lead with the groups, largest first, and what fixing each at the source would clear. Keep the full list in the file. If the findings share no evident cause, say so rather than inventing one.
 

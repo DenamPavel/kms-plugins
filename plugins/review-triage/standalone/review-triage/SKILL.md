@@ -1,6 +1,6 @@
 ---
 name: review-triage
-description: Use when a team needs to QA a document, report, dataset, or other deliverable before it goes out and cannot afford to fix every flaw - sets up a team-specific four-tier severity rubric, reviews with quoted evidence, checks each finding in a separate refutation pass, and returns a short must-fix list, a fix-if-time list, a known-and-accepted register, and recurring patterns. Also use when a review has produced hundreds of findings and the team needs to know which ones matter. Not for code review of a diff.
+description: Use when a team needs to QA a document, report, dataset, or other deliverable before it goes out and cannot afford to fix every flaw - sets up a team-specific four-tier severity rubric, reviews with quoted evidence, checks each finding in a separate refutation pass, and returns a short must-fix list, a needs-evidence list, a fix-if-time list, and recurring patterns. Also use when an earlier review has produced hundreds of findings and the team needs to know which ones matter. Not for code review of a diff.
 ---
 
 # Review triage (standalone)
@@ -68,6 +68,10 @@ Rules:
 
 Start the output with one line of counts per tier.
 
+## Triaging an existing list
+
+If the user already has findings from an earlier review (a pasted list, a report, comments), do not review from scratch. For each item, find and quote the text it refers to in the document, and assign a tier from the rubric. Items you cannot tie to quotable text go under **Questions to check**. Group duplicates. Then continue with Verify as usual.
+
 ## Verify
 
 Verification is only worth something if it is independent of the review. The best option is a fresh conversation: tell the user to start a new chat, attach the document, the rubric, and the review, and ask for **verify**. If they would rather continue here, do it, but say plainly that a check in the same conversation is weaker.
@@ -79,11 +83,13 @@ Either way, treat the review as someone else's work. Ignore the "why this tier" 
 3. Decide whether it is actually an error. Consistency, the rubric's required rules, and plain correctness count. Style preferences do not.
 4. Check the tier against the rubric. Re-tier if needed.
 
-Mark each finding **confirmed**, **re-tiered** (with new tier), **rejected**, or **unverifiable** (with the reason). Never confirm a finding without quoting the text you checked; if you cannot quote it, it is unverifiable. Every finding gets a verdict; none is silently dropped.
+Mark each finding **confirmed**, **re-tiered** (with new tier), **rejected**, or **unverifiable** (with the reason). Never confirm or re-tier a finding without quoting the text you checked; if you cannot quote it, it is unverifiable. Every finding gets a verdict; none is silently dropped.
 
 Then output, in this order:
 
-1. **Fix before delivery**: confirmed Tier 1 and 2, most severe first. Location, quote, problem, one line each.
+Route re-tiered findings by their new tier everywhere below.
+
+1. **Fix before delivery**: confirmed or re-tiered Tier 1 and 2, most severe first. Location, quote, problem, one line each.
 2. **Needs evidence**: unverifiable Tier 1 and 2 findings, and any question whose answer could reveal a Tier 1 or 2 error. Say exactly what someone has to check.
 3. **Fix if time allows**: Tier 3.
 4. **Not fixing**: Tier 4 findings, and rejected findings with the reason, one line each.
@@ -92,6 +98,11 @@ Then output, in this order:
 **Budget rule.** If confirmed Tier 1 and 2 findings exceed 15, lead with groups by cause, using only causes the evidence shows (the same wrong figure repeated, one stale source table), largest first, and keep the full list below. If they share no evident cause, say so.
 
 Add the Tier 4 items to the accepted list as general style choices, never rejected factual findings, and update the patterns list (see Keeping state). When a pattern has appeared in three or more documents, say so: that is the strongest signal of where a process fix would save the most time.
+
+The patterns list is one table. Before adding a row, reuse an existing label if the error type matches, so counts accumulate across documents:
+
+| Error type | Documents | Total findings | Likely cause |
+|---|---|---|---|
 
 ## Fix
 
